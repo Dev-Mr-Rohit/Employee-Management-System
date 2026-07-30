@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using EmployeeManagement.Data.Dbcontex;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EmployeeManagement.API.Controllers
@@ -7,5 +8,12 @@ namespace EmployeeManagement.API.Controllers
     [ApiController]
     public class AddressController : ControllerBase
     {
+        private readonly EmployeeDbcontex _dbcontex;
+
+        public AddressController(EmployeeDbcontex dbcontex)
+        {
+            _dbcontex = dbcontex;
+        }
+
     }
 }
